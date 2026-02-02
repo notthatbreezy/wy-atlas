@@ -3,13 +3,17 @@ import { ChevronDownIcon } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
-function NativeSelect({ className, ...props }: React.ComponentProps<'select'>) {
+const NativeSelect = React.forwardRef<
+  HTMLSelectElement,
+  React.ComponentProps<'select'>
+>(({ className, ...props }, ref) => {
   return (
     <div
       className="group/native-select relative w-fit has-[select:disabled]:opacity-50"
       data-slot="native-select-wrapper"
     >
       <select
+        ref={ref}
         data-slot="native-select"
         className={cn(
           'border-input placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 h-9 w-full min-w-0 appearance-none rounded-md border bg-transparent px-3 py-2 pr-9 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed',
@@ -26,7 +30,9 @@ function NativeSelect({ className, ...props }: React.ComponentProps<'select'>) {
       />
     </div>
   )
-}
+})
+
+NativeSelect.displayName = 'NativeSelect'
 
 function NativeSelectOption({ ...props }: React.ComponentProps<'option'>) {
   return <option data-slot="native-select-option" {...props} />

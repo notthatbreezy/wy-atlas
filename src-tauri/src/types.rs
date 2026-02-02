@@ -1,12 +1,10 @@
 //! Shared types and validation functions for the Tauri application.
 
+use chrono::{DateTime, Utc};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use specta::Type;
 use std::sync::LazyLock;
-
-/// Default shortcut for the quick pane
-pub const DEFAULT_QUICK_PANE_SHORTCUT: &str = "CommandOrControl+Shift+.";
 
 /// Maximum size for recovery data files (10MB)
 pub const MAX_RECOVERY_DATA_BYTES: u32 = 10_485_760;
@@ -26,23 +24,120 @@ pub static FILENAME_PATTERN: LazyLock<Regex> = LazyLock::new(|| {
 /// Only contains settings that should be saved between sessions.
 #[derive(Debug, Clone, Serialize, Deserialize, Type)]
 pub struct AppPreferences {
+    #[serde(default = "default_theme")]
     pub theme: String,
-    /// Global shortcut for quick pane (e.g., "CommandOrControl+Shift+.")
-    /// If None, uses the default shortcut
-    pub quick_pane_shortcut: Option<String>,
     /// User's preferred language (e.g., "en", "es", "de")
     /// If None, uses system locale detection
+    #[serde(default)]
     pub language: Option<String>,
+    #[serde(default = "default_phosphor")]
+    pub phosphor: u8,
+    #[serde(default = "default_scanlines")]
+    pub scanlines: bool,
+    #[serde(default = "default_glow")]
+    pub glow: bool,
+    #[serde(default = "default_font_shape")]
+    pub font_shape: String,
 }
 
 impl Default for AppPreferences {
     fn default() -> Self {
         Self {
-            theme: "system".to_string(),
-            quick_pane_shortcut: None, // None means use default
-            language: None,            // None means use system locale
+            theme: default_theme(),
+            language: None,
+            phosphor: default_phosphor(),
+            scanlines: default_scanlines(),
+            glow: default_glow(),
+            font_shape: default_font_shape(),
         }
     }
+}
+
+fn default_theme() -> String {
+    "system".to_string()
+}
+
+fn default_phosphor() -> u8 {
+    88
+}
+
+fn default_scanlines() -> bool {
+    true
+}
+
+fn default_glow() -> bool {
+    true
+}
+
+fn default_font_shape() -> String {
+    "normal".to_string()
+}
+
+// ============================================================================
+// Entity Catalog & Graph
+// ============================================================================
+
+#[derive(Debug, Clone, Serialize, Deserialize, Type, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum EntityKind {
+    Node,
+    Edge,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct EntitySchema {
+    pub id: String,
+    pub name: String,
+    pub version: String,
+    pub json_schema: serde_json::Value,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct Entity {
+    pub id: String,
+    pub schema_id: String,
+    pub label: String,
+    pub data: serde_json::Value,
+    pub kind: EntityKind,
+    #[serde(default)]
+    pub from_id: Option<String>,
+    #[serde(default)]
+    pub to_id: Option<String>,
+    #[serde(default)]
+    pub relation: Option<String>,
+    pub created_at: DateTime<Utc>,
+    pub modified_at: DateTime<Utc>,
+    #[serde(default)]
+    pub incomplete: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Type, Default)]
+pub struct EntityFilter {
+    #[serde(default)]
+    pub schema_id: Option<String>,
+    #[serde(default)]
+    pub kind: Option<EntityKind>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct EntityCatalog {
+    pub id: String,
+    pub name: String,
+    pub description: Option<String>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+    #[serde(default)]
+    pub is_active: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Type)]
+pub struct EntityCatalogExport {
+    pub name: String,
+    pub description: Option<String>,
+    pub schemas: Vec<EntitySchema>,
+    pub entities: Vec<Entity>,
 }
 
 // ============================================================================
@@ -119,4 +214,41 @@ pub fn validate_theme(theme: &str) -> Result<(), String> {
         "light" | "dark" | "system" => Ok(()),
         _ => Err("Invalid theme: must be 'light', 'dark', or 'system'".to_string()),
     }
+}
+
+/// Validates phosphor brightness percentage (0-100).
+pub fn validate_phosphor(phosphor: u8) -> Result<(), String> {
+    if phosphor > 100 {
+        return Err("Invalid phosphor: must be between 0 and 100".to_string());
+    }
+    Ok(())
+}
+
+/// Validates font shape option.
+pub fn validate_font_shape(font_shape: &str) -> Result<(), String> {
+    match font_shape {
+        "normal" | "condensed" | "wide" => Ok(()),
+        _ => Err("Invalid font shape: must be 'normal', 'condensed', or 'wide'".to_string()),
+    }
+}
+
+/// Slugifies a label into a human-readable ID.
+pub fn slugify_label(label: &str) -> String {
+    let mut slug = String::with_capacity(label.len());
+    let mut last_dash = false;
+
+    for ch in label.chars() {
+        if ch.is_ascii_alphanumeric() {
+            slug.push(ch.to_ascii_lowercase());
+            last_dash = false;
+            continue;
+        }
+
+        if !last_dash {
+            slug.push('-');
+            last_dash = true;
+        }
+    }
+
+    slug.trim_matches('-').to_string()
 }

@@ -92,52 +92,253 @@ async cleanupOldRecoveryFiles() : Promise<Result<number, RecoveryError>> {
 }
 },
 /**
- * Shows the quick pane window and makes it the key window (for keyboard input).
+ * Create a new note
  */
-async showQuickPane() : Promise<Result<null, string>> {
+async createNote() : Promise<Result<Note, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("show_quick_pane") };
+    return { status: "ok", data: await TAURI_INVOKE("create_note") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
 },
 /**
- * Dismisses the quick pane window.
- * On macOS, resigns key window status before hiding to avoid activating main window.
+ * Get all note metadata (for list view)
  */
-async dismissQuickPane() : Promise<Result<null, string>> {
+async getAllNotes() : Promise<Result<NoteMetadata[], string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("dismiss_quick_pane") };
+    return { status: "ok", data: await TAURI_INVOKE("get_all_notes") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
 },
 /**
- * Toggles the quick pane window visibility.
+ * Get a specific note with content
  */
-async toggleQuickPane() : Promise<Result<null, string>> {
+async getNote(id: string) : Promise<Result<Note, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("toggle_quick_pane") };
+    return { status: "ok", data: await TAURI_INVOKE("get_note", { id }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
 },
 /**
- * Returns the default shortcut constant for frontend use.
+ * Update note content
  */
-async getDefaultQuickPaneShortcut() : Promise<string> {
-    return await TAURI_INVOKE("get_default_quick_pane_shortcut");
+async updateNoteContent(id: string, content: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("update_note_content", { id, content }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
 },
 /**
- * Updates the global shortcut for the quick pane.
- * Pass None to reset to default.
+ * Update note metadata (color, tags, pinned)
  */
-async updateQuickPaneShortcut(shortcut: string | null) : Promise<Result<null, string>> {
+async updateNoteMetadata(id: string, color: NoteColor | null, title: string | null, priority: NotePriority | null, tags: string[] | null, pinned: boolean | null) : Promise<Result<null, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("update_quick_pane_shortcut", { shortcut }) };
+    return { status: "ok", data: await TAURI_INVOKE("update_note_metadata", { id, color, title, priority, tags, pinned }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Delete a note
+ */
+async deleteNote(id: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_note", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Search notes by content or tags
+ */
+async searchNotes(query: string) : Promise<Result<Note[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("search_notes", { query }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Create a new entity (node or edge).
+ */
+async createEntity(entity: Entity) : Promise<Result<Entity, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("create_entity", { entity }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Update an existing entity.
+ */
+async updateEntity(entity: Entity) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("update_entity", { entity }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Delete an entity by id.
+ */
+async deleteEntity(id: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_entity", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Get entities filtered by schema or kind.
+ */
+async getEntities(filter: EntityFilter) : Promise<Result<Entity[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_entities", { filter }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * List all catalogs.
+ */
+async listEntityCatalogs() : Promise<Result<EntityCatalog[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_entity_catalogs") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Create a new catalog (optionally activate it).
+ */
+async createEntityCatalog(name: string, description: string | null, setActive: boolean) : Promise<Result<EntityCatalog, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("create_entity_catalog", { name, description, setActive }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Switch the active catalog.
+ */
+async setActiveEntityCatalog(catalogId: string) : Promise<Result<EntityCatalog, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_active_entity_catalog", { catalogId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Export the active catalog as a portable payload.
+ */
+async exportEntityCatalog() : Promise<Result<EntityCatalogExport, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("export_entity_catalog") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Import a catalog payload, optionally activating it.
+ */
+async importEntityCatalog(catalog: EntityCatalogExport, setActive: boolean) : Promise<Result<EntityCatalog, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("import_entity_catalog", { catalog, setActive }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Create or update a catalog schema.
+ */
+async upsertEntitySchema(schema: EntitySchema) : Promise<Result<EntitySchema, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("upsert_entity_schema", { schema }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Get all catalog schemas.
+ */
+async getEntitySchemas() : Promise<Result<EntitySchema[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_entity_schemas") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Delete a catalog schema by id.
+ */
+async deleteEntitySchema(id: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_entity_schema", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Open an entity in a new window
+ */
+async openEntityWindow(entityId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_entity_window", { entityId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Open a note in a new window
+ */
+async openNoteWindow(noteId: string, pinned: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_note_window", { noteId, pinned }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Toggle window always on top
+ */
+async toggleWindowPin(windowLabel: string) : Promise<Result<boolean, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("toggle_window_pin", { windowLabel }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Close a note window
+ */
+async closeNoteWindow(noteId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("close_note_window", { noteId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -159,18 +360,35 @@ async updateQuickPaneShortcut(shortcut: string | null) : Promise<Result<null, st
  * Application preferences that persist to disk.
  * Only contains settings that should be saved between sessions.
  */
-export type AppPreferences = { theme: string; 
-/**
- * Global shortcut for quick pane (e.g., "CommandOrControl+Shift+.")
- * If None, uses the default shortcut
- */
-quick_pane_shortcut: string | null; 
+export type AppPreferences = { theme?: string; 
 /**
  * User's preferred language (e.g., "en", "es", "de")
  * If None, uses system locale detection
  */
-language: string | null }
+language?: string | null; phosphor?: number; scanlines?: boolean; glow?: boolean; font_shape?: string }
+export type Entity = { id: string; schema_id: string; label: string; data: JsonValue; kind: EntityKind; from_id?: string | null; to_id?: string | null; relation?: string | null; created_at: string; modified_at: string; incomplete?: boolean }
+export type EntityCatalog = { id: string; name: string; description: string | null; created_at: string; updated_at: string; is_active?: boolean }
+export type EntityCatalogExport = { name: string; description: string | null; schemas: EntitySchema[]; entities: Entity[] }
+export type EntityFilter = { schema_id?: string | null; kind?: EntityKind | null }
+export type EntityKind = "node" | "edge"
+export type EntitySchema = { id: string; name: string; version: string; json_schema: JsonValue; created_at: string; updated_at: string }
 export type JsonValue = null | boolean | number | string | JsonValue[] | Partial<{ [key in string]: JsonValue }>
+/**
+ * Complete note with content
+ */
+export type Note = { id: string; content: string; title?: string; created_at: string; modified_at: string; color: NoteColor; priority?: NotePriority; tags: string[]; pinned: boolean }
+/**
+ * Note color options
+ */
+export type NoteColor = "yellow" | "pink" | "blue" | "green" | "purple" | "orange" | "gray"
+/**
+ * Metadata for a single note
+ */
+export type NoteMetadata = { id: string; filename: string; title?: string; created_at: string; modified_at: string; color: NoteColor; priority?: NotePriority; tags: string[]; pinned: boolean }
+/**
+ * Note priority levels
+ */
+export type NotePriority = "low" | "med" | "high" | "crit"
 /**
  * Error types for recovery operations (typed for frontend matching)
  */

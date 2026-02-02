@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useTheme } from '@/hooks/use-theme'
-import { SettingsField, SettingsSection } from '../shared/SettingsComponents'
+import { SettingsRow, SettingsSection } from '../shared/SettingsComponents'
 import { usePreferences, useSavePreferences } from '@/services/preferences'
 import { availableLanguages } from '@/i18n'
 import { logger } from '@/lib/logger'
@@ -71,7 +71,7 @@ export function AppearancePane() {
   return (
     <div className="space-y-6">
       <SettingsSection title={t('preferences.appearance.language')}>
-        <SettingsField
+        <SettingsRow
           label={t('preferences.appearance.language')}
           description={t('preferences.appearance.languageDescription')}
         >
@@ -94,11 +94,11 @@ export function AppearancePane() {
               ))}
             </SelectContent>
           </Select>
-        </SettingsField>
+        </SettingsRow>
       </SettingsSection>
 
       <SettingsSection title={t('preferences.appearance.theme')}>
-        <SettingsField
+        <SettingsRow
           label={t('preferences.appearance.colorTheme')}
           description={t('preferences.appearance.colorThemeDescription')}
         >
@@ -124,7 +124,7 @@ export function AppearancePane() {
               </SelectItem>
             </SelectContent>
           </Select>
-        </SettingsField>
+        </SettingsRow>
       </SettingsSection>
     </div>
   )

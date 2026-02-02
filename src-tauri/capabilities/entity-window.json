@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "entity-window",
+  "description": "Capability for dynamically created entity windows",
+  "windows": ["entity-*"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-set-focus",
+    "core:window:allow-start-dragging",
+    "core:window:default",
+    "core:event:default",
+    "log:default"
+  ]
+}

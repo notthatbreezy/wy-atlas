@@ -21,6 +21,7 @@ Technical documentation for building and extending this app. These docs describe
 | [Quick Panes](./quick-panes.md)               | Multi-window quick entry pattern                |
 | [Tauri Commands](./tauri-commands.md)         | Type-safe Rust-TypeScript bridge (tauri-specta) |
 | [Tauri Plugins](./tauri-plugins.md)           | Plugin usage and configuration                  |
+| [CLI Guide](./cli.md)                         | Bundled CLI usage, backups, automation          |
 
 ## UI & UX
 

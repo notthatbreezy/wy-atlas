@@ -36,6 +36,18 @@ Press **Cmd+,** to open preferences:
 - **Language**: Select your preferred language
 - **Keyboard Shortcuts**: Customize the Quick Pane shortcut
 
+### CLI (Atlas / Catalogs)
+
+The desktop app bundles a CLI called `wy_notes_cli` for automation. It can list, export, and import catalogs, plus add or update entities.
+
+Examples:
+
+```
+wy_notes_cli catalog list
+wy_notes_cli catalog export --output my.atlas.json
+wy_notes_cli entity add --schema-id project --label "Alpha" --data "{\"title\":\"Alpha\"}"
+```
+
 ### Native Menus
 
 Access features from the menu bar:

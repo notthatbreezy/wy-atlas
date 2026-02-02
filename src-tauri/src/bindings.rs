@@ -1,7 +1,9 @@
 use tauri_specta::{collect_commands, Builder};
 
 pub fn generate_bindings() -> Builder<tauri::Wry> {
-    use crate::commands::{notifications, preferences, quick_pane, recovery};
+    use crate::commands::{
+        entities, notes, notifications, preferences, recovery, schemas, windows,
+    };
 
     Builder::<tauri::Wry>::new().commands(collect_commands![
         preferences::greet,
@@ -11,11 +13,29 @@ pub fn generate_bindings() -> Builder<tauri::Wry> {
         recovery::save_emergency_data,
         recovery::load_emergency_data,
         recovery::cleanup_old_recovery_files,
-        quick_pane::show_quick_pane,
-        quick_pane::dismiss_quick_pane,
-        quick_pane::toggle_quick_pane,
-        quick_pane::get_default_quick_pane_shortcut,
-        quick_pane::update_quick_pane_shortcut,
+        notes::create_note,
+        notes::get_all_notes,
+        notes::get_note,
+        notes::update_note_content,
+        notes::update_note_metadata,
+        notes::delete_note,
+        notes::search_notes,
+        entities::create_entity,
+        entities::update_entity,
+        entities::delete_entity,
+        entities::get_entities,
+        entities::list_entity_catalogs,
+        entities::create_entity_catalog,
+        entities::set_active_entity_catalog,
+        entities::export_entity_catalog,
+        entities::import_entity_catalog,
+        schemas::upsert_entity_schema,
+        schemas::get_entity_schemas,
+        schemas::delete_entity_schema,
+        windows::open_entity_window,
+        windows::open_note_window,
+        windows::toggle_window_pin,
+        windows::close_note_window,
     ])
 }
 

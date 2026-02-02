@@ -50,70 +50,67 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  /* WY Terminal Colors */
+  --wy-black: #0a0f0a;
+  --wy-green: #33ff33;
+  --wy-green-dim: #1a661a;
+  --wy-green-glow: #39ff14;
+  --wy-amber: #ff9900;
+  --wy-red: #ff3333;
+  --wy-red-dim: #661a1a;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Semantic */
+  --wy-text-primary: var(--wy-green);
+  --wy-text-secondary: #66aa66;
+  --wy-border: var(--wy-green-dim);
+  --wy-border-active: var(--wy-green);
+  --wy-cursor: var(--wy-amber);
+  --wy-phosphor-brightness: 1;
+  --wy-letter-spacing: 0.05em;
+  --wy-glow-shadow:
+    0 0 5px var(--wy-green), 0 0 10px var(--wy-green),
+    0 0 20px var(--wy-green-glow);
+  --wy-scanline-opacity: 0.18;
+  --wy-scanline-sweep-opacity: 0.12;
+
+  /* Typography */
+  --font-terminal: 'VT323', 'IBM Plex Mono', monospace;
+  --font-size-base: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-sm: 14px;
+
+  /* Tailwind theme tokens */
+  --background: var(--wy-black);
+  --foreground: var(--wy-green);
+  --card: var(--wy-black);
+  --card-foreground: var(--wy-green);
+  --popover: var(--wy-black);
+  --popover-foreground: var(--wy-green);
+  --primary: var(--wy-green);
+  --primary-foreground: var(--wy-black);
+  --secondary: #0f170f;
+  --secondary-foreground: var(--wy-green);
+  --muted: #0f170f;
+  --muted-foreground: var(--wy-text-secondary);
+  --accent: #0f170f;
+  --accent-foreground: var(--wy-green);
+  --destructive: var(--wy-red);
+  --border: var(--wy-border);
+  --input: var(--wy-border);
+  --ring: var(--wy-green);
+  --chart-1: var(--wy-green);
+  --chart-2: var(--wy-amber);
+  --chart-3: var(--wy-red);
+  --chart-4: var(--wy-green-dim);
+  --chart-5: var(--wy-red-dim);
+  --radius: 0.125rem;
+  --sidebar: var(--wy-black);
+  --sidebar-foreground: var(--wy-green);
+  --sidebar-primary: var(--wy-green);
+  --sidebar-primary-foreground: var(--wy-black);
+  --sidebar-accent: #0f170f;
+  --sidebar-accent-foreground: var(--wy-green);
+  --sidebar-border: var(--wy-border);
+  --sidebar-ring: var(--wy-green);
 }

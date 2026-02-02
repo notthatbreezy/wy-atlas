@@ -3,6 +3,37 @@ import { toast } from 'sonner'
 import { logger } from '@/lib/logger'
 import { commands, type AppPreferences } from '@/lib/tauri-bindings'
 
+export interface NormalizedPreferences {
+  theme: string
+  language: string | null
+  phosphor: number
+  scanlines: boolean
+  glow: boolean
+  font_shape: string
+}
+
+const defaultPreferences: NormalizedPreferences = {
+  theme: 'system',
+  language: null,
+  phosphor: 88,
+  scanlines: true,
+  glow: true,
+  font_shape: 'normal',
+}
+
+export function normalizePreferences(
+  preferences?: AppPreferences | null
+): NormalizedPreferences {
+  return {
+    theme: preferences?.theme ?? defaultPreferences.theme,
+    language: preferences?.language ?? defaultPreferences.language,
+    phosphor: preferences?.phosphor ?? defaultPreferences.phosphor,
+    scanlines: preferences?.scanlines ?? defaultPreferences.scanlines,
+    glow: preferences?.glow ?? defaultPreferences.glow,
+    font_shape: preferences?.font_shape ?? defaultPreferences.font_shape,
+  }
+}
+
 // Query keys for preferences
 export const preferencesQueryKeys = {
   all: ['preferences'] as const,
@@ -13,7 +44,7 @@ export const preferencesQueryKeys = {
 export function usePreferences() {
   return useQuery({
     queryKey: preferencesQueryKeys.preferences(),
-    queryFn: async (): Promise<AppPreferences> => {
+    queryFn: async (): Promise<NormalizedPreferences> => {
       logger.debug('Loading preferences from backend')
       const result = await commands.loadPreferences()
 
@@ -22,13 +53,13 @@ export function usePreferences() {
         logger.warn('Failed to load preferences, using defaults', {
           error: result.error,
         })
-        return { theme: 'system', quick_pane_shortcut: null, language: null }
+        return { ...defaultPreferences }
       }
 
       logger.info('Preferences loaded successfully', {
         preferences: result.data,
       })
-      return result.data
+      return normalizePreferences(result.data)
     },
     staleTime: 1000 * 60 * 5, // 5 minutes
     gcTime: 1000 * 60 * 10, // 10 minutes
@@ -39,7 +70,7 @@ export function useSavePreferences() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: async (preferences: AppPreferences) => {
+    mutationFn: async (preferences: NormalizedPreferences) => {
       logger.debug('Saving preferences to backend', { preferences })
       const result = await commands.savePreferences(preferences)
 

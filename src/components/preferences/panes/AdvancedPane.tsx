@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { SettingsField, SettingsSection } from '../shared/SettingsComponents'
+import { SettingsRow, SettingsSection } from '../shared/SettingsComponents'
 
 export function AdvancedPane() {
   const { t } = useTranslation()
@@ -23,25 +23,25 @@ export function AdvancedPane() {
   return (
     <div className="space-y-6">
       <SettingsSection title={t('preferences.advanced.title')}>
-        <SettingsField
+        <SettingsRow
           label={t('preferences.advanced.toggle')}
           description={t('preferences.advanced.toggleDescription')}
         >
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             <Switch
               id="example-advanced-toggle"
               checked={exampleAdvancedToggle}
               onCheckedChange={setExampleAdvancedToggle}
             />
-            <Label htmlFor="example-advanced-toggle" className="text-sm">
+            <Label htmlFor="example-advanced-toggle" className="text-xs">
               {exampleAdvancedToggle
                 ? t('common.enabled')
                 : t('common.disabled')}
             </Label>
           </div>
-        </SettingsField>
+        </SettingsRow>
 
-        <SettingsField
+        <SettingsRow
           label={t('preferences.advanced.dropdown')}
           description={t('preferences.advanced.dropdownDescription')}
         >
@@ -61,7 +61,7 @@ export function AdvancedPane() {
               </SelectItem>
             </SelectContent>
           </Select>
-        </SettingsField>
+        </SettingsRow>
       </SettingsSection>
     </div>
   )

@@ -1,42 +1,58 @@
 import type { ReactNode } from 'react'
-import { Label } from '@/components/ui/label'
-import { Separator } from '@/components/ui/separator'
+import { cn } from '@/lib/utils'
 
-interface SettingsFieldProps {
+interface SettingsRowProps {
   label: string
   children: ReactNode
   description?: string
+  className?: string
 }
 
 interface SettingsSectionProps {
   title: string
   children: ReactNode
+  className?: string
 }
 
-export function SettingsField({
+export function SettingsRow({
   label,
   children,
   description,
-}: SettingsFieldProps) {
+  className,
+}: SettingsRowProps) {
   return (
-    <div className="space-y-2">
-      <Label className="text-sm font-medium text-foreground">{label}</Label>
-      {children}
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
+    <div
+      className={cn(
+        'grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,240px)] items-center',
+        className
       )}
+    >
+      <div>
+        <div className="text-xs tracking-[0.25em] text-[color:var(--wy-text-secondary)]">
+          {label}
+        </div>
+        {description ? (
+          <div className="text-[11px] text-[color:var(--wy-text-secondary)]">
+            {description}
+          </div>
+        ) : null}
+      </div>
+      <div className="flex items-center justify-end gap-2">{children}</div>
     </div>
   )
 }
 
-export function SettingsSection({ title, children }: SettingsSectionProps) {
+export function SettingsSection({
+  title,
+  children,
+  className,
+}: SettingsSectionProps) {
   return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-lg font-medium text-foreground">{title}</h3>
-        <Separator className="mt-2" />
+    <div className={cn('terminal-box p-3', className)}>
+      <div className="text-xs tracking-[0.3em] text-[color:var(--wy-text-secondary)]">
+        {title}
       </div>
-      <div className="space-y-4">{children}</div>
+      <div className="mt-3 space-y-3">{children}</div>
     </div>
   )
 }

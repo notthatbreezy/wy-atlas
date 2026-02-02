@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { emit } from '@tauri-apps/api/event'
 import { ThemeProviderContext, type Theme } from '@/lib/theme-context'
-import { usePreferences } from '@/services/preferences'
+import { usePreferences, normalizePreferences } from '@/services/preferences'
 
 interface ThemeProviderProps {
   children: React.ReactNode
@@ -33,6 +33,31 @@ export function ThemeProvider({
       setTheme(preferences.theme as Theme)
     }
   }, [preferences?.theme])
+
+  useEffect(() => {
+    const activePreferences = normalizePreferences(preferences)
+    const root = window.document.documentElement
+    const body = window.document.body
+
+    const phosphor = Math.min(100, Math.max(0, activePreferences.phosphor))
+    const brightness = 0.6 + (phosphor / 100) * 0.6
+    root.style.setProperty('--wy-phosphor-brightness', brightness.toFixed(2))
+
+    const letterSpacing =
+      activePreferences.font_shape === 'wide'
+        ? '0.08em'
+        : activePreferences.font_shape === 'condensed'
+          ? '0.02em'
+          : '0.05em'
+    root.style.setProperty('--wy-letter-spacing', letterSpacing)
+
+    const glowShadow = activePreferences.glow
+      ? '0 0 5px var(--wy-green), 0 0 10px var(--wy-green), 0 0 20px var(--wy-green-glow)'
+      : 'none'
+    root.style.setProperty('--wy-glow-shadow', glowShadow)
+
+    body.classList.toggle('scanlines', activePreferences.scanlines)
+  }, [preferences])
 
   useEffect(() => {
     const root = window.document.documentElement
